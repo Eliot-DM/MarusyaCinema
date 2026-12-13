@@ -4,7 +4,7 @@ import { useQuery } from "@tanstack/react-query";
 import { getMovieTop } from "../../../Api/movies";
 
 export const ListFilmTop = () => {
-  const { data: topMovies = [] } = useQuery({
+  const { data: topMovies = [], isError } = useQuery({
     queryKey: ["topMovies"],
     queryFn: getMovieTop,
   });
