@@ -9,6 +9,10 @@ export const ListFilmTop = () => {
     queryFn: getMovieTop,
   });
 
+  if (isError) {
+  return <p role="alert">Не удалось загрузить топ-10 фильмов.</p>;
+}
+
   return (
     <ul className={styles.listFilm}>
       {topMovies.map((film) => (

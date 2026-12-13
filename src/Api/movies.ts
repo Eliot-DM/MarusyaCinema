@@ -35,6 +35,9 @@ export const getMovies = async (
 export const getMovieTop = async (): Promise<Movie[]> => {
   try {
     const res = await axios.get<Movie[]>(`${URL_CINEMAGUIDE}movie/top10`);
+    if (!Array.isArray(res.data)) {
+  throw new Error("API не вернул список фильмов");
+}
     return res.data;
   } catch (error) {
     console.error("movie/top10:", error);
